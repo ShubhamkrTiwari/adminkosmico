@@ -71,8 +71,13 @@ class _ProductsTabState extends State<ProductsTab> {
       }
     }
 
+    final cleanUrl = imageUrl.replaceAll('/api/uploads/', '/uploads/');
+    final fullUrl = cleanUrl.startsWith('http')
+        ? cleanUrl
+        : (AppConstants.serverUrl + (cleanUrl.startsWith('/') ? '' : '/') + cleanUrl);
+
     return CachedNetworkImage(
-      imageUrl: imageUrl,
+      imageUrl: fullUrl,
       width: width,
       height: height,
       fit: BoxFit.cover,
@@ -729,9 +734,10 @@ class _ProductDialogState extends State<ProductDialog> {
           );
         }
       }
-      final fullUrl = imgUrl.startsWith('http') 
-          ? imgUrl 
-          : (AppConstants.rootUrl + (imgUrl.startsWith('/') ? '' : '/') + imgUrl);
+      final cleanUrl = imgUrl.replaceAll('/api/uploads/', '/uploads/');
+      final fullUrl = cleanUrl.startsWith('http') 
+          ? cleanUrl 
+          : (AppConstants.serverUrl + (cleanUrl.startsWith('/') ? '' : '/') + cleanUrl);
       return CachedNetworkImage(
         imageUrl: fullUrl,
         fit: BoxFit.cover,
@@ -1360,17 +1366,48 @@ class ProductPreviewDialog extends StatelessWidget {
               if (product.image != null && product.image!.isNotEmpty)
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8),
-                  child: Image.network(
-                    product.image!,
-                    width: double.infinity,
-                    height: 140,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) => Container(
-                      width: double.infinity,
-                      height: 140,
-                      color: AppColors.primary.withOpacity(0.1),
-                      child: const Icon(Icons.broken_image, size: 36),
-                    ),
+                  child: Builder(
+                    builder: (context) {
+                      final imgUrl = product.image!;
+                      if (imgUrl.startsWith('data:image')) {
+                        try {
+                          final base64String = imgUrl.split(',').last;
+                          return Image.memory(
+                            base64Decode(base64String),
+                            width: double.infinity,
+                            height: 140,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) => Container(
+                              width: double.infinity,
+                              height: 140,
+                              color: AppColors.primary.withOpacity(0.1),
+                              child: const Icon(Icons.broken_image, size: 36),
+                            ),
+                          );
+                        } catch (_) {}
+                      }
+                      final cleanUrl = imgUrl.replaceAll('/api/uploads/', '/uploads/');
+                      final fullUrl = cleanUrl.startsWith('http')
+                          ? cleanUrl
+                          : (AppConstants.serverUrl + (cleanUrl.startsWith('/') ? '' : '/') + cleanUrl);
+                      return CachedNetworkImage(
+                        imageUrl: fullUrl,
+                        width: double.infinity,
+                        height: 140,
+                        fit: BoxFit.cover,
+                        placeholder: (context, url) => Container(
+                          width: double.infinity,
+                          height: 140,
+                          color: AppColors.primary.withOpacity(0.05),
+                        ),
+                        errorWidget: (context, url, error) => Container(
+                          width: double.infinity,
+                          height: 140,
+                          color: AppColors.primary.withOpacity(0.1),
+                          child: const Icon(Icons.broken_image, size: 36),
+                        ),
+                      );
+                    },
                   ),
                 ),
               const SizedBox(height: 10),

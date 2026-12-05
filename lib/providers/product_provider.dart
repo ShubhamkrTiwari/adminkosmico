@@ -26,7 +26,8 @@ class ProductProvider extends ChangeNotifier {
       final endpoints = [
         '${AppConstants.baseUrl}/upload/product-image',
         '${AppConstants.baseUrl}/upload',
-        '${AppConstants.rootUrl}/api/upload',
+        '${AppConstants.rootUrl}/upload/product-image',
+        '${AppConstants.rootUrl}/upload',
         '${AppConstants.baseUrl}/products/upload',
       ];
 
@@ -39,7 +40,7 @@ class ProductProvider extends ChangeNotifier {
           }
 
           final ext = filename.split('.').last.toLowerCase();
-          final MediaType contentType = MediaType('image', ext == 'jpg' ? 'jpeg' : (ext == 'png' ? 'png' : 'jpeg'));
+          final MediaType contentType = MediaType('image', ext == 'jpg' ? 'jpeg' : (ext == 'png' ? 'png' : (ext == 'webp' ? 'webp' : 'jpeg')));
 
           if (kIsWeb) {
             request.files.add(http.MultipartFile.fromBytes(
@@ -66,9 +67,10 @@ class ProductProvider extends ChangeNotifier {
             String? path = data['url'] ?? data['imageUrl'] ?? data['data']?['url'];
             
             if (path != null) {
+              path = path.replaceAll('/api/uploads/', '/uploads/');
               if (path.startsWith('http')) return path;
               if (!path.startsWith('/')) path = '/$path';
-              return AppConstants.rootUrl + path;
+              return AppConstants.serverUrl + path;
             }
           }
         } catch (apiErr) {

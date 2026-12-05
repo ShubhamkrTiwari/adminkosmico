@@ -143,14 +143,23 @@ const formatProduct = (product) => {
     categoryId = categoryId.toString();
   }
 
-  // If image is base64, convert to file on the fly
+  // If image is base64, convert to file on the fly, and clean any /api/uploads/ path
   let img = p.image || (p.images && p.images.length > 0 ? p.images[0] : '');
-  if (typeof img === 'string' && img.startsWith('data:image/')) {
-    img = processBase64Image(img);
+  if (typeof img === 'string') {
+    if (img.startsWith('data:image/')) {
+      img = processBase64Image(img);
+    }
+    img = img.replace('/api/uploads/', '/uploads/');
   }
 
   let imagesArr = p.images || [];
-  imagesArr = imagesArr.map(im => (typeof im === 'string' && im.startsWith('data:image/') ? processBase64Image(im) : im));
+  imagesArr = imagesArr.map(im => {
+    if (typeof im === 'string') {
+      if (im.startsWith('data:image/')) return processBase64Image(im);
+      return im.replace('/api/uploads/', '/uploads/');
+    }
+    return im;
+  });
 
   if (imagesArr.length === 0 && img) {
     imagesArr = [img];
@@ -269,6 +278,7 @@ const handleAddProduct = async (req, res) => {
         imgVal = `/uploads/products/${uploadedFile.filename}`;
       } else if (imgVal) {
         imgVal = processBase64Image(imgVal);
+        if (typeof imgVal === 'string') imgVal = imgVal.replace('/api/uploads/', '/uploads/');
       }
 
       const categoryDoc = await findCategory(category);
@@ -289,7 +299,10 @@ const handleAddProduct = async (req, res) => {
       }
 
       let imagesArr = req.body.images ? (Array.isArray(req.body.images) ? req.body.images : [req.body.images]) : (imgVal ? [imgVal] : []);
-      imagesArr = imagesArr.map(img => processBase64Image(img));
+      imagesArr = imagesArr.map(img => {
+        const processed = processBase64Image(img);
+        return typeof processed === 'string' ? processed.replace('/api/uploads/', '/uploads/') : processed;
+      });
 
       const product = await Product.create({
         name,
@@ -360,6 +373,7 @@ const handleUpdateProduct = async (req, res) => {
         imgVal = `/uploads/products/${uploadedFile.filename}`;
       } else if (imgVal) {
         imgVal = processBase64Image(imgVal);
+        if (typeof imgVal === 'string') imgVal = imgVal.replace('/api/uploads/', '/uploads/');
       }
 
       let parsedBenefits = keyBenefits;
@@ -373,7 +387,10 @@ const handleUpdateProduct = async (req, res) => {
       }
 
       let imagesArr = req.body.images ? (Array.isArray(req.body.images) ? req.body.images : [req.body.images]) : (imgVal ? [imgVal] : product.images);
-      imagesArr = imagesArr.map(img => processBase64Image(img));
+      imagesArr = imagesArr.map(img => {
+        const processed = processBase64Image(img);
+        return typeof processed === 'string' ? processed.replace('/api/uploads/', '/uploads/') : processed;
+      });
 
       const updateData = {
         name: name || product.name,

@@ -15,6 +15,7 @@ app.options('*', cors());
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 app.use('/uploads', express.static('uploads')); // Serve uploaded files
+app.use('/api/uploads', express.static('uploads')); // Support legacy/fallback path for uploads
 
 // Database connection
 const connectDB = async () => {
@@ -59,7 +60,8 @@ app.use('/api/subscriptions', require('./routes/subscriptionRoutes'));
 app.use('/api/subscription', require('./routes/subscriptionRoutes')); // User subscription operations
 app.use('/api/admin/settings', require('./routes/subscriptionRoutes'));
 app.use('/api/settings', require('./routes/subscriptionRoutes'));
-app.use('/api/admin/upload', require('./routes/uploadRoutes')); // Add this line
+app.use('/api/admin/upload', require('./routes/uploadRoutes'));
+app.use('/api/upload', require('./routes/uploadRoutes'));
 app.use('/api/admin/leads', require('./routes/leadRoutes'));
 app.use('/api/leads', require('./routes/leadRoutes'));
 

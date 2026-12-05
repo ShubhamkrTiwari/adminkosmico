@@ -60,6 +60,10 @@ class AppConstants {
     return 'https://api.kosmicowellness.com/api';
   }
 
+  static String get serverUrl {
+    return 'https://api.kosmicowellness.com';
+  }
+
   static const double sidebarWidth = 260.0;
   static const double cardRadius = 12.0;
   static const double buttonRadius = 8.0;

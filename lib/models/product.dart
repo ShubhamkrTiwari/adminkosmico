@@ -85,15 +85,16 @@ class Product {
     }
 
     String? img = json['image']?.toString();
-    if (img != null && img.isNotEmpty && !img.startsWith('http') && !img.startsWith('data:image')) {
-      if (img.contains('uploads')) {
-        String path = img;
-        if (!path.startsWith('/')) {
-          if (path.startsWith('uploads')) {
+    if (img != null && img.isNotEmpty) {
+      img = img.replaceAll('/api/uploads/', '/uploads/');
+      if (!img.startsWith('http') && !img.startsWith('data:image')) {
+        if (img.contains('uploads')) {
+          String path = img;
+          if (!path.startsWith('/')) {
             path = '/$path';
           }
+          img = AppConstants.serverUrl + path;
         }
-        img = AppConstants.rootUrl + path;
       }
     }
 
@@ -102,15 +103,16 @@ class Product {
     if (json['images'] != null && json['images'] is List) {
       parsedImages = (json['images'] as List).map((i) {
         String? iStr = i?.toString();
-        if (iStr != null && iStr.isNotEmpty && !iStr.startsWith('http') && !iStr.startsWith('data:image')) {
-          if (iStr.contains('uploads')) {
-            String path = iStr;
-            if (!path.startsWith('/')) {
-              if (path.startsWith('uploads')) {
+        if (iStr != null && iStr.isNotEmpty) {
+          iStr = iStr.replaceAll('/api/uploads/', '/uploads/');
+          if (!iStr.startsWith('http') && !iStr.startsWith('data:image')) {
+            if (iStr.contains('uploads')) {
+              String path = iStr;
+              if (!path.startsWith('/')) {
                 path = '/$path';
               }
+              iStr = AppConstants.serverUrl + path;
             }
-            iStr = AppConstants.rootUrl + path;
           }
         }
         return iStr ?? '';
