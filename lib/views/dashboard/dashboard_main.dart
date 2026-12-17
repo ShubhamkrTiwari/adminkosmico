@@ -4,9 +4,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:adminkosmico/core/constants.dart';
 import 'package:adminkosmico/providers/theme_provider.dart';
 import 'package:adminkosmico/providers/dashboard_provider.dart';
-import 'package:adminkosmico/providers/product_provider.dart';
-import 'package:adminkosmico/providers/category_provider.dart';
-import 'package:adminkosmico/providers/maintenance_provider.dart';
 import 'package:adminkosmico/providers/navigation_provider.dart';
 import 'package:adminkosmico/widgets/sidebar.dart';
 import 'package:adminkosmico/widgets/liquid_floating_bar.dart';
@@ -23,6 +20,7 @@ import 'package:adminkosmico/views/dashboard/coupons_tab.dart';
 import 'package:adminkosmico/views/dashboard/subscriptions_tab.dart';
 import 'package:adminkosmico/views/dashboard/whatsapp_tab.dart';
 import 'package:adminkosmico/views/dashboard/leads_tab.dart';
+import 'package:adminkosmico/views/dashboard/partners_tab.dart';
 
 class DashboardMain extends StatefulWidget {
   const DashboardMain({super.key});
@@ -42,6 +40,7 @@ class _DashboardMainState extends State<DashboardMain> {
     'Order Management',
     'User Management',
     'Leads Management',
+    'Partner Submissions',
     'Notifications',
     'WhatsApp Messaging',
     'Payments & Transactions',
@@ -161,10 +160,6 @@ class _DashboardMainState extends State<DashboardMain> {
     );
   }
 
-  void _showProductDialog(BuildContext context) {}
-
-  void _showCategoryDialog(BuildContext context) {}
-
   Widget _buildTab(int index) {
     switch (index) {
       case 0: return const OverviewTab();
@@ -174,12 +169,13 @@ class _DashboardMainState extends State<DashboardMain> {
       case 4: return const OrdersTab();
       case 5: return const UsersTab();
       case 6: return const LeadsTab();
-      case 7: return const NotificationsTab();
-      case 8: return const WhatsAppTab();
-      case 9: return const PaymentsTab();
-      case 10: return const UpdatesTab();
-      case 11: return const MaintenanceTab();
-      case 12: return const SubscriptionsTab();
+      case 7: return const PartnersTab();
+      case 8: return const NotificationsTab();
+      case 9: return const WhatsAppTab();
+      case 10: return const PaymentsTab();
+      case 11: return const UpdatesTab();
+      case 12: return const MaintenanceTab();
+      case 13: return const SubscriptionsTab();
       default: return const OverviewTab();
     }
   }

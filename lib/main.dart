@@ -17,6 +17,7 @@ import 'package:adminkosmico/providers/maintenance_provider.dart';
 import 'package:adminkosmico/providers/coupon_provider.dart';
 import 'package:adminkosmico/providers/subscription_provider.dart';
 import 'package:adminkosmico/providers/lead_provider.dart';
+import 'package:adminkosmico/providers/partner_provider.dart';
 import 'package:adminkosmico/views/auth/login_screen.dart';
 import 'package:adminkosmico/views/dashboard/dashboard_main.dart';
 
@@ -40,6 +41,7 @@ void main() {
         ChangeNotifierProvider(create: (_) => CouponProvider()),
         ChangeNotifierProvider(create: (_) => SubscriptionProvider()),
         ChangeNotifierProvider(create: (_) => LeadProvider()),
+        ChangeNotifierProvider(create: (_) => PartnerProvider()),
       ],
       child: const MyApp(),
     ),

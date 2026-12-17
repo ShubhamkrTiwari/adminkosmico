@@ -60,19 +60,28 @@ class ApiClient {
   }
 
   Uri _parseUri(String endpoint) {
-    final cleanEndpoint = endpoint.startsWith('/') ? endpoint : '/$endpoint';
+    if (endpoint.startsWith('http://') || endpoint.startsWith('https://')) {
+      return Uri.parse(endpoint);
+    }
 
-    if (cleanEndpoint.startsWith('/api/admin/') || cleanEndpoint.startsWith('/api/subscription')) {
-      return Uri.parse('https://api.kosmicowellness.com$cleanEndpoint');
+    final cleanEndpoint = endpoint.startsWith('/') ? endpoint : '/$endpoint';
+    
+    // Determine host domain dynamically
+    String host = 'https://api.kosmicowellness.com';
+    final String configBase = AppConstants.serverUrl;
+    if (configBase.isNotEmpty) {
+      host = configBase.endsWith('/') ? configBase.substring(0, configBase.length - 1) : configBase;
     }
-    if (cleanEndpoint.startsWith('/admin/') || cleanEndpoint.startsWith('/subscription')) {
-      return Uri.parse('https://api.kosmicowellness.com/api$cleanEndpoint');
-    }
+
     if (cleanEndpoint.startsWith('/api/')) {
-      return Uri.parse('https://api.kosmicowellness.com$cleanEndpoint');
+      return Uri.parse('$host$cleanEndpoint');
     }
-    if (cleanEndpoint.startsWith('/whatsapp') || cleanEndpoint.startsWith('/notification')) {
-      return Uri.parse('https://api.kosmicowellness.com/api$cleanEndpoint');
+    if (cleanEndpoint.startsWith('/admin/') ||
+        cleanEndpoint.startsWith('/partners') ||
+        cleanEndpoint.startsWith('/subscription') ||
+        cleanEndpoint.startsWith('/whatsapp') ||
+        cleanEndpoint.startsWith('/notification')) {
+      return Uri.parse('$host/api$cleanEndpoint');
     }
     return Uri.parse('${AppConstants.baseUrl}$cleanEndpoint');
   }

@@ -23,6 +23,9 @@ class ApiConfig {
   static const String payments = '/payments';
   static const String updates = '/updates';
   static const String leads = '/admin/leads';
+  static const String partners = '/admin/partners';
+  static const String partnerStats = '/admin/partners/stats';
+  static const String partnerExport = '/admin/partners/export';
   static const String subscriptions = '/subscriptions';
   static const String subscriptionsAdmin = '/admin/subscriptions';
   static const String whatsapp = '/admin/whatsapp';
